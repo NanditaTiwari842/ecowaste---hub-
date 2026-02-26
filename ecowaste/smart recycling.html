@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Recycling Section</title>
+    <style>
+        /* --- CSS SECTION --- */
+        .smart-recycling {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 60px 20px;
+            background: #ffffff;
+            text-align: center;
+        }
+
+        .smart-header h2 { color: #1b5e20; font-size: 2.5rem; margin-bottom: 10px; }
+        .smart-header p { color: #666; margin-bottom: 40px; }
+
+        .smart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .smart-card {
+            background: #f9fbf9;
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid #e0e0e0;
+            position: relative;
+            transition: 0.3s ease;
+            text-align: left;
+        }
+
+        .smart-card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-color: #4caf50;
+        }
+
+        .badge {
+            position: absolute; top: 15px; right: 15px;
+            background: #28a745; color: white;
+            padding: 5px 12px; border-radius: 20px;
+            font-size: 0.75rem; font-weight: bold;
+        }
+
+        .smart-icon { font-size: 50px; margin-bottom: 20px; display: block; }
+        
+        .smart-card h3 { color: #333; margin-bottom: 12px; }
+        .smart-card p { color: #666; font-size: 0.95rem; margin-bottom: 20px; }
+
+        /* Buttons */
+        .smart-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .btn-scan { background: #1b5e20; color: white; }
+        .btn-pickup { background: #2196f3; color: white; }
+        
+        .smart-btn:active { transform: scale(0.95); }
+
+        /* Points Tracker Display */
+        .points-display {
+            background: #fff9c4;
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px dashed #fbc02d;
+            text-align: center;
+            font-weight: bold;
+            color: #f57f17;
+        }
+
+        #scanResult {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #28a745;
+            display: none;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<section class="smart-recycling">
+    <div class="smart-header">
+        <h2>🚀 Smart Recycling Solutions</h2>
+        <p>Technology ka sahi istemal karein aur recycling ko asaan banayein.</p>
+    </div>
+
+    <div class="smart-grid">
+        
+        <!-- 1. AI Waste Scanner -->
+        <div class="smart-card">
+            <div class="badge">AI Feature</div>
+            <span class="smart-icon">📸</span>
+            <h3>AI Waste Scanner</h3>
+            <p>Photo khinchein aur jaanein ki ye kachra recycle hoga ya nahi. Humara AI ise turant detect karega.</p>
+            <button class="smart-btn btn-scan" onclick="startAIScan()">Scan Now</button>
+            <p id="scanResult">🔍 Scanning... Plastic Detected (Recyclable!)</p>
+        </div>
+
+        <!-- 2. Eco-Points Wallet -->
+        <div class="smart-card">
+            <div class="badge" style="background: #ffc107; color: black;">Rewards</div>
+            <span class="smart-icon">💰</span>
+            <h3>Eco-Credits Wallet</h3>
+            <p>Aapne jo kachra recycle kiya hai, uske badle mile points yahan dekhein aur coupons payein.</p>
+            <div class="points-display">
+                Current Points: <span id="userScore">125</span> XP
+            </div>
+            <button class="smart-btn" style="background:#eee; color:#333; margin-top:10px;">Redeem Now</button>
+        </div>
+
+        <!-- 3. Smart Pickup Request -->
+        <div class="smart-card">
+            <div class="badge" style="background: #2196f3;">Live Tracking</div>
+            <span class="smart-icon">🚚</span>
+            <h3>Instant Pickup</h3>
+            <p>Jab aapka bin bhar jaye, bas request bhejye. Humara collector 30 minute mein aapke ghar hoga.</p>
+            <button class="smart-btn btn-pickup" onclick="sendRequest()">Request Pickup</button>
+        </div>
+
+    </div>
+</section>
+
+<script>
+    /* --- JS SECTION --- */
+
+    // 1. AI Scan Simulation
+    function startAIScan() {
+        const resultText = document.getElementById('scanResult');
+        resultText.style.display = "block";
+        resultText.innerText = "🔍 Scanning item...";
+        resultText.style.color = "#666";
+
+        setTimeout(() => {
+            resultText.innerText = "✅ Result: Recyclable Plastic! (Put in Blue Bin)";
+            resultText.style.color = "#28a745";
+            
+            // Add Reward Points
+            addPoints(10);
+        }, 2000);
+    }
+
+    // 2. Points Update Logic
+    function addPoints(pts) {
+        const scoreSpan = document.getElementById('userScore');
+        let current = parseInt(scoreSpan.innerText);
+        scoreSpan.innerText = current + pts;
+    }
+
+    // 3. Pickup Request Logic
+    function sendRequest() {
+        alert("🚀 Request Sent! Humara collector 30 minute ke andar Lucknow ke is area mein pahunch jayega.");
+    }
+</script>
+
+</body>
+</html>

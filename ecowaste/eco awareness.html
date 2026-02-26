@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Awareness Hub | 🌍 Eco Waste Hub</title>
+    
+    <style>
+        /* --- CSS Section --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body { background-color: #f4fbf4; color: #2c3e50; line-height: 1.6; }
+
+        .awareness-container { max-width: 1100px; margin: 50px auto; padding: 20px; text-align: center; }
+
+        .header-section h1 { color: #1b5e20; font-size: 2.5rem; margin-bottom: 10px; }
+        .header-section p { color: #666; font-size: 1.1rem; margin-bottom: 40px; }
+
+        /* Bin Cards Styling */
+        .bins-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 25px; 
+            margin-bottom: 50px; 
+        }
+
+        .bin-card { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05); 
+            transition: 0.3s ease; 
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bin-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+
+        .bin-icon { font-size: 50px; margin-bottom: 15px; display: block; }
+
+        .bin-card h3 { margin-bottom: 15px; font-size: 1.5rem; }
+        
+        /* Bin Colors */
+        .green-bin { border-top: 8px solid #4caf50; }
+        .blue-bin { border-top: 8px solid #2196f3; }
+        .red-bin { border-top: 8px solid #f44336; }
+
+        .bin-card ul { text-align: left; list-style: none; margin-top: 15px; }
+        .bin-card ul li { margin-bottom: 8px; font-size: 0.95rem; }
+        .bin-card ul li::before { content: "✔️"; margin-right: 10px; color: #28a745; }
+
+        /* Fact Slider Section */
+        .fact-slider { 
+            background: #1b5e20; 
+            color: white; 
+            padding: 40px; 
+            border-radius: 25px; 
+            margin-top: 20px;
+            box-shadow: 0 10px 25px rgba(27, 94, 32, 0.3);
+        }
+
+        .fact-slider h2 { font-size: 1.8rem; margin-bottom: 20px; color: #ffc107; }
+
+        #factText { 
+            font-size: 1.3rem; 
+            font-style: italic; 
+            min-height: 80px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            transition: opacity 0.5s ease;
+        }
+
+        .next-btn { 
+            background: #ffc107; 
+            border: none; 
+            padding: 12px 30px; 
+            border-radius: 50px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            margin-top: 20px;
+            transition: 0.2s;
+        }
+
+        .next-btn:hover { background: #ffa000; transform: scale(1.05); }
+
+        @media (max-width: 600px) {
+            .header-section h1 { font-size: 1.8rem; }
+            .fact-slider { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="awareness-container">
+        
+        <!-- Header -->
+        <div class="header-section">
+            <h1>🌍 Eco Awareness Guide</h1>
+            <p>Sahi tarike se waste manage karein aur dharti ko bachayein.</p>
+        </div>
+
+        <!-- Waste Segregation Cards -->
+        <div class="bins-grid">
+            
+            <!-- Green Bin -->
+            <div class="bin-card green-bin">
+                <span class="bin-icon">🍏</span>
+                <h3>Geela Kooda (Green)</h3>
+                <p>Is kooday se hum organic khaad bana sakte hain.</p>
+                <ul>
+                    <li>Sabzi/Phal ke chhilke</li>
+                    <li>Bacha hua khana</li>
+                    <li>Phool aur Pattiyaan</li>
+                </ul>
+            </div>
+
+            <!-- Blue Bin -->
+            <div class="bin-card blue-bin">
+                <span class="bin-icon">📦</span>
+                <h3>Sookha Kooda (Blue)</h3>
+                <p>Is kooday ko recycle kiya ja sakta hai.</p>
+                <ul>
+                    <li>Plastic bottles & Bags</li>
+                    <li>Paper aur Cardboard</li>
+                    <li>Glass aur Metal</li>
+                </ul>
+            </div>
+
+            <!-- Red/Black Bin -->
+            <div class="bin-card red-bin">
+                <span class="bin-icon">🔋</span>
+                <h3>E-Waste (Hazardous)</h3>
+                <p>Inhe alag rakhna bahut zaroori hai.</p>
+                <ul>
+                    <li>Purane Mobile & Chargers</li>
+                    <li>Batteries aur Wires</li>
+                    <li>Kharab LED Bulbs</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Dynamic Fact Slider -->
+        <div class="fact-slider">
+            <h2>💡 Kya Aap Jante Hain?</h2>
+            <div id="factText">"1 recycled glass bottle se itni energy bachti hai ki 100W ka bulb 4 ghante jal sake!"</div>
+            <button class="next-btn" onclick="showNextFact()">Agla Fact Dekhein</button>
+        </div>
+
+    </div>
+
+    <script>
+        /* --- JavaScript Section --- */
+        const facts = [
+            "Plastic ko puri tarah khatam hone mein 450 saal tak lag sakte hain.",
+            "Recycled paper banane mein 60% kam energy lagti hai naye paper ke muqable.",
+            "Aluminium ko anant baar (infinite times) recycle kiya ja sakta hai.",
+            "Ek purana computer recycle karne se 3.2 kg zeherila waste kam hota hai.",
+            "Har saal duniya mein 50 million tonnes E-waste pheka jata hai.",
+            "Sirf 1 tone paper recycle karne se 17 bade ped bachaye ja sakte hain!"
+        ];
+
+        let currentFactIndex = 0;
+
+        function showNextFact() {
+            const factElement = document.getElementById('factText');
+            
+            // Fade out effect
+            factElement.style.opacity = 0;
+
+            setTimeout(() => {
+                currentFactIndex = (currentFactIndex + 1) % facts.length;
+                factElement.innerText = `"${facts[currentFactIndex]}"`;
+                
+                // Fade in effect
+                factElement.style.opacity = 1;
+            }, 400);
+        }
+
+        // Automatic change every 10 seconds
+        setInterval(showNextFact, 10000);
+    </script>
+
+</body>
+</html>

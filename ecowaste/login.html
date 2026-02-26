@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Eco Waste Hub - Login</title>
+<style>
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#1abc9c,#16a085);
+  font-family:sans-serif;
+}
+.box{
+  background:white;
+  padding:40px;
+  width:350px;
+  border-radius:10px;
+  text-align:center;
+}
+input{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+}
+button{
+  width:100%;
+  padding:10px;
+  background:#16a085;
+  color:white;
+  border:none;
+}
+a{color:#16a085;}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>🌿 Eco Waste Hub</h2>
+
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p>Don't have account? <a href="register.html">Register</a></p>
+</div>
+
+<script>
+function login(){
+  let email=document.getElementById("email").value;
+  let password=document.getElementById("password").value;
+
+  let user=JSON.parse(localStorage.getItem("ecoUser"));
+
+  if(user && email===user.email && password===user.password){
+    localStorage.setItem("loggedInUser", user.username);
+    window.location.href="home.html";
+  }else{
+    alert("Invalid Email or Password");
+  }
+}
+</script>
+
+</body>
+</html>

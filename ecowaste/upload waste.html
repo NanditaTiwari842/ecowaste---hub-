@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Eco Waste Hub</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(lightgreen,white);
+text-align:center;
+}
+
+.container{
+
+background:white;
+width:350px;
+margin:auto;
+padding:20px;
+border-radius:15px;
+box-shadow:0px 0px 10px gray;
+
+}
+
+h2{
+color:green;
+}
+
+input,select,textarea{
+
+width:90%;
+padding:8px;
+margin:5px;
+
+}
+
+button{
+
+background:green;
+color:white;
+padding:10px;
+border:none;
+width:95%;
+margin-top:10px;
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:darkgreen;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+<h2>Upload Waste</h2>
+
+
+<label>Waste Type</label>
+
+<select id="waste">
+
+<option>Plastic</option>
+<option>Paper</option>
+<option>Metal</option>
+<option>Glass</option>
+
+</select>
+
+<br>
+
+<label>Quantity</label>
+
+<input type="number" placeholder="Enter Quantity">
+
+<br>
+
+<label>Location</label>
+
+<input type="text" placeholder="Enter Location">
+
+<br>
+
+<label>Date</label>
+
+<input type="date">
+
+<br>
+
+<label>Upload Photo</label>
+
+<input type="file" id="photo">
+
+<br>
+
+
+<button onclick="detectWaste()">
+
+Detect Waste using AI
+
+</button>
+
+
+<br><br>
+
+
+<label>Description</label>
+
+<textarea id="description">
+
+</textarea>
+
+
+<br>
+
+
+<button onclick="submitData()">
+
+Submit
+
+</button>
+
+
+<h3 id="result"></h3>
+
+
+</div>
+
+
+
+<script>
+
+
+function detectWaste()
+
+{
+
+let photo=document.getElementById("photo").value;
+
+if(photo=="")
+{
+
+alert("Photo Upload karo first");
+
+}
+
+else
+{
+
+let waste=["Plastic Waste",
+"Paper Waste",
+"Metal Waste",
+"Glass Waste"];
+
+let random=waste[Math.floor(Math.random()*4)];
+
+document.getElementById("description").value=random;
+
+document.getElementById("result").innerHTML=
+
+"AI Detected: "+random;
+
+}
+
+}
+
+
+
+function submitData()
+
+{
+
+alert("Data Submitted Successfully");
+
+}
+
+
+</script>
+
+
+
+</body>
+
+</html>

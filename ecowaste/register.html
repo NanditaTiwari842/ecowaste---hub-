@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Eco Waste Hub - Register</title>
+<style>
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#2ecc71,#27ae60);
+  font-family:sans-serif;
+}
+.box{
+  background:white;
+  padding:40px;
+  width:350px;
+  border-radius:10px;
+  text-align:center;
+}
+input{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+}
+button{
+  width:100%;
+  padding:10px;
+  background:#27ae60;
+  color:white;
+  border:none;
+}
+a{color:#27ae60;}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Create Account</h2>
+
+<input type="text" id="username" placeholder="Username">
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="register()">Sign Up</button>
+
+<p>Already have account? <a href="login.html">Login</a></p>
+</div>
+
+<script>
+function register(){
+  let username=document.getElementById("username").value;
+  let email=document.getElementById("email").value;
+  let password=document.getElementById("password").value;
+
+  if(username===""||email===""||password===""){
+    alert("All fields required!");
+    return;
+  }
+
+  let userData={
+    username:username,
+    email:email,
+    password:password
+  };
+
+  localStorage.setItem("ecoUser", JSON.stringify(userData));
+  alert("Registration Successful!");
+  window.location.href="login.html";
+}
+</script>
+
+</body>
+</html>

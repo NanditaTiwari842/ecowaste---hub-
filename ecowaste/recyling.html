@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart AI Recycling Scanner</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f7f0; padding: 40px; text-align: center; }
+        
+        .smart-card {
+            background: white; padding: 30px; border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 500px; margin: auto; border-top: 8px solid #28a745;
+        }
+
+        .icon { font-size: 50px; margin-bottom: 15px; display: block; }
+        
+        h2 { color: #1b5e20; margin-bottom: 20px; }
+
+        /* File Upload Styling */
+        .upload-area {
+            border: 2px dashed #ccc; padding: 20px; border-radius: 10px;
+            margin-bottom: 20px; cursor: pointer; transition: 0.3s;
+        }
+        .upload-area:hover { border-color: #28a745; background: #f9fff9; }
+
+        input[type="file"] { display: none; }
+
+        .btn-scan {
+            background: #28a745; color: white; border: none;
+            padding: 12px 30px; border-radius: 8px; cursor: pointer;
+            font-size: 1rem; font-weight: bold; width: 100%;
+        }
+
+        #result-box {
+            margin-top: 20px; padding: 15px; border-radius: 10px;
+            display: none; font-weight: bold;
+        }
+
+        .points-wallet {
+            background: #fff9c4; padding: 15px; border-radius: 15px;
+            margin-top: 30px; border: 2px solid #fbc02d; font-size: 1.2rem;
+        }
+
+        #preview-img { width: 100px; height: 100px; object-fit: cover; border-radius: 10px; display: none; margin: 10px auto; }
+    </style>
+</head>
+<body>
+
+    <div class="smart-card">
+        <span class="icon">📸</span>
+        <h2>AI Waste Scanner</h2>
+        <p style="color: #666; margin-bottom: 20px;">Waste ki photo upload karein aur points payein!</p>
+
+        <!-- Image Upload Section -->
+        <label for="file-input" class="upload-area" id="drop-zone">
+            <p id="upload-text">Click here to upload Photo</p>
+            <img id="preview-img" alt="Preview">
+            <input type="file" id="file-input" accept="image/*" onchange="previewFile()">
+        </label>
+
+        <button class="btn-scan" onclick="analyzeWaste()">AI Analysis & Get Points</button>
+
+        <!-- AI Result Output -->
+        <div id="result-box"></div>
+
+        <!-- Points Wallet -->
+        <div class="points-wallet">
+            💰 Eco-Credits Wallet: <span id="totalPoints">0</span> XP
+        </div>
+    </div>
+
+<script>
+    // Logic for Point System
+    const wasteLogic = {
+        "plastic": { msg: "Detected: Plastic Bottle 🧴", points: 15, color: "#e3f2fd", textColor: "#1565c0" },
+        "paper": { msg: "Detected: Paper/Cardboard 📦", points: 10, color: "#fff3e0", textColor: "#e65100" },
+        "metal": { msg: "Detected: Metal Can 🥫", points: 25, color: "#eceff1", textColor: "#37474f" },
+        "electronic": { msg: "Detected: E-Waste 🔋", points: 50, color: "#fbe9e7", textColor: "#bf360c" },
+        "default": { msg: "Detected: General Waste 🗑️", points: 5, color: "#f5f5f5", textColor: "#424242" }
+    };
+
+    function previewFile() {
+        const file = document.getElementById('file-input').files[0];
+        const preview = document.getElementById('preview-img');
+        const uploadText = document.getElementById('upload-text');
+
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+                preview.style.display = "block";
+                uploadText.style.display = "none";
+            }
+            reader.readAsDataURL(file);
+        }
+    }
+
+    function analyzeWaste() {
+        const fileInput = document.getElementById('file-input');
+        const resultBox = document.getElementById('result-box');
+        const wallet = document.getElementById('totalPoints');
+
+        if (fileInput.files.length === 0) {
+            alert("Kripya pehle waste ki photo select karein!");
+            return;
+        }
+
+        const fileName = fileInput.files[0].name.toLowerCase();
+        resultBox.style.display = "block";
+        resultBox.innerHTML = "🔄 AI Analyzing Image...";
+        resultBox.style.background = "#eee";
+
+        // AI Simulation based on filename keywords
+        setTimeout(() => {
+            let category = "default";
+            if(fileName.includes("plastic") || fileName.includes("bottle")) category = "plastic";
+            else if(fileName.includes("paper") || fileName.includes("box")) category = "paper";
+            else if(fileName.includes("metal") || fileName.includes("can")) category = "metal";
+            else if(fileName.includes("phone") || fileName.includes("battery") || fileName.includes("wire")) category = "electronic";
+
+            const data = wasteLogic[category];
+            
+            // UI Update
+            resultBox.innerHTML = `✅ ${data.msg} <br> +${data.points} Eco-Credits Awarded!`;
+            resultBox.style.background = data.color;
+            resultBox.style.color = data.textColor;
+
+            // Points Update Logic
+            let currentPoints = parseInt(wallet.innerText);
+            wallet.innerText = currentPoints + data.points;
+
+            // Reset for next scan
+            fileInput.value = ""; 
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>

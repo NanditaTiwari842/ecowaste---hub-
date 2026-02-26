@@ -1,0 +1,97 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #2e7d32;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    margin: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(to right, #66bb6a, #2e7d32);
+    color: black;
+}
+
+.hero button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    background: white;
+    color: #2e7d32;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.features {
+    display: flex;
+    justify-content: space-around;
+    padding: 40px 20px;
+}
+
+.card {
+    width: 30%;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    text-align: center;
+    border-radius: 10px;
+}
+
+footer {
+    background: #1b5e20;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}/* Statistics */
+.stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 40px;
+    background: #e8f5e9;
+    text-align: center;
+}
+
+.stats h2 {
+    color :#2e7d32;
+    
+}
+
+/* How It Works */
+.how {
+    padding: 50px;
+    text-align: center;
+}
+
+.steps {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 30px;
+}
+
+.step {
+    width: 30%;
+    padding: 20px;
+    box-shadow: 0 4px 8px white;
+    border-radius: 10px;
+}
+
+/* Contact */
+.contact {
+    background: #2e7d32;
+    color: white;
+    padding: 40px;
+    text-align: center;
+}

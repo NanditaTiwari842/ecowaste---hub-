@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Area Based Collector Connect</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f8f4;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            width: 350px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 8px;
+            margin: 6px 0;
+        }
+
+        button {
+            background: green;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .collector-card {
+            background: #e8f5e9;
+            padding: 12px;
+            margin: 10px auto;
+            width: 350px;
+            border-radius: 8px;
+        }
+
+        #collectorList {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>♻ Connect Collector (Area Based)</h2>
+
+<div class="box">
+
+    <input type="text" id="name" placeholder="Your Name">
+    <input type="text" id="area" placeholder="Enter Your Area (e.g. Lucknow)">
+    <input type="tel" id="phone" placeholder="Phone Number">
+
+    <select id="waste">
+        <option value="">Select Waste Type</option>
+        <option>Plastic</option>
+        <option>Paper</option>
+        <option>Metal</option>
+        <option>E-Waste</option>
+    </select>
+
+    <button onclick="findCollector()">Connect</button>
+
+</div>
+
+<div id="collectorList"></div>
+
+<script>
+
+// Collector Database (Sample Data)
+var collectors = [
+    {name: "Ramesh Kumar", area: "Lucknow", speciality: "Plastic & Metal", phone: "9876543210"},
+    {name: "Suresh Yadav", area: "Kanpur", speciality: "E-Waste", phone: "9123456780"},
+    {name: "Amit Singh", area: "Lucknow", speciality: "Paper", phone: "9988776655"},
+    {name: "Rahul Verma", area: "Delhi", speciality: "All Types", phone: "9090909090"}
+];
+
+function findCollector() {
+
+    var userArea = document.getElementById("area").value.trim().toLowerCase();
+    var wasteType = document.getElementById("waste").value;
+
+    if(userArea === "" || wasteType === "") {
+        alert("Please enter area and waste type!");
+        return;
+    }
+
+    var output = "";
+    var found = false;
+
+    for(var i=0; i<collectors.length; i++) {
+
+        if(
+            collectors[i].area.toLowerCase() === userArea &&
+            (collectors[i].speciality.includes(wasteType) || collectors[i].speciality === "All Types")
+        ) {
+
+            found = true;
+
+            output += `
+            <div class="collector-card">
+                <h4>${collectors[i].name}</h4>
+                <p>Area: ${collectors[i].area}</p>
+                <p>Speciality: ${collectors[i].speciality}</p>
+                <p>Phone: ${collectors[i].phone}</p>
+                <button onclick="callCollector('${collectors[i].phone}')">Call Now</button>
+            </div>
+            `;
+        }
+    }
+
+    if(!found) {
+        output = "<p>No collectors available in your area for this waste type.</p>";
+    }
+
+    document.getElementById("collectorList").innerHTML = output;
+}
+
+function callCollector(phone) {
+    alert("Calling " + phone);
+}
+
+</script>
+
+</body>
+</html>
